@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2270896980972748');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2270896980972748&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARUTI MTK — Official Android App</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js for 3D Background Graphics & Interactive Floating Geometry -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --crimson-primary: #9e232d;
+      --crimson-deep: #6d121a;
+      --crimson-light: #c83743;
+      --gold-accent: #d4af37;
+      --ivory-bg: #fcf6f4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #fffaf8 0%, #f8ece8 55%, #f0ded9 100%);
+      color: #2b1416;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Fullscreen Three.js Ambient 3D Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 3D Perspective Stage */
+    .perspective-stage {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    /* Main Glassmorphic 3D Card */
+    .main-3d-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 247, 0.84) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(180, 65, 75, 0.18);
+      box-shadow:
+        0 30px 60px -15px rgba(110, 22, 30, 0.14),
+        0 12px 24px -8px rgba(110, 22, 30, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 8px rgba(158, 35, 45, 0.05);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    }
+
+    /* Dynamic Mouse Specular Sheen on Card */
+    .card-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        600px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
+        rgba(255, 255, 255, 0.65),
+        transparent 45%
+      );
+      z-index: 1;
+    }
+
+    /* 3D Floating Coin Emblem */
+    .emblem-wrapper {
+      transform: translateZ(42px);
+      transform-style: preserve-3d;
+    }
+
+    .coin-3d {
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      position: relative;
+      transform-style: preserve-3d;
+      background: linear-gradient(135deg, #fff6f3 0%, #f5e2dc 100%);
+      box-shadow:
+        0 18px 32px -8px rgba(142, 28, 38, 0.28),
+        0 6px 12px rgba(142, 28, 38, 0.14),
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(158, 35, 45, 0.18);
+      border: 5px solid #9e232d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatCoin 5s ease-in-out infinite;
+    }
+
+    .coin-3d::before {
+      content: '';
+      position: absolute;
+      inset: -11px;
+      border-radius: 9999px;
+      border: 2px solid rgba(158, 35, 45, 0.15);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .coin-inner-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(158, 35, 45, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #faece8 100%);
+    }
+
+    @keyframes floatCoin {
+      0%, 100% {
+        transform: translateY(0px) rotateY(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotateY(8deg);
+      }
+    }
+
+    /* 3D Extruded Title Typography */
+    .title-3d {
+      transform: translateZ(32px);
+      color: #2b1113;
+      text-shadow:
+        0 1px 0 #d9b8b4,
+        0 2px 0 #caa29d,
+        0 3px 0 #ba8d87,
+        0 8px 18px rgba(110, 22, 30, 0.16);
+      letter-spacing: -0.025em;
+    }
+
+    /* 3D Tactile Glossy CTA Button */
+    .btn-3d-crimson {
+      transform: translateZ(36px);
+      background: linear-gradient(180deg, #b32935 0%, #961f29 55%, #7a161f 100%);
+      box-shadow:
+        0 6px 0 #570d14,
+        0 16px 28px -6px rgba(142, 26, 36, 0.45),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-3d-crimson:hover {
+      filter: brightness(1.06);
+      transform: translateZ(42px) translateY(-2px);
+      box-shadow:
+        0 8px 0 #570d14,
+        0 22px 34px -6px rgba(142, 26, 36, 0.52),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-3d-crimson:active {
+      transform: translateZ(28px) translateY(4px);
+      box-shadow:
+        0 2px 0 #570d14,
+        0 8px 14px -4px rgba(142, 26, 36, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Shimmer sweep across button */
+    .btn-3d-crimson::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.26),
+        transparent
+      );
+      transform: skewX(-24deg);
+      animation: shimmerSweep 4s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* 3D Step Mini-Cards */
+    .step-3d-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(251, 242, 239, 0.85) 100%);
+      border: 1px solid rgba(158, 35, 45, 0.14);
+      box-shadow:
+        0 10px 20px -8px rgba(110, 22, 30, 0.1),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      transform: translateZ(20px);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step-3d-card:hover {
+      transform: translateZ(34px) translateY(-4px);
+      border-color: rgba(158, 35, 45, 0.32);
+      box-shadow:
+        0 18px 28px -10px rgba(142, 26, 36, 0.2),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    }
+
+    .step-badge-3d {
+      background: linear-gradient(145deg, #b52b37 0%, #831721 100%);
+      box-shadow:
+        0 4px 10px rgba(142, 26, 36, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Status Pill */
+    .status-pill-3d {
+      transform: translateZ(24px);
+      background: linear-gradient(180deg, #fff5f3 0%, #fae7e4 100%);
+      border: 1px solid rgba(158, 35, 45, 0.2);
+      box-shadow:
+        0 4px 12px rgba(158, 35, 45, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Toast Notification */
+    .toast-popup {
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen px-4 py-8 sm:py-12 selection:bg-[#9e232d] selection:text-white">
+
+  <!-- Interactive Three.js 3D Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 w-full max-w-[680px] mx-auto my-auto flex flex-col items-center">
+
+    <!-- Top Header: WELCOME TO with glowing lines -->
+    <div class="flex items-center justify-center gap-3 sm:gap-4 mb-5 w-full max-w-md">
+      <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#9e232d]/45 to-[#9e232d]/70 rounded-full"></span>
+      <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.26em] text-[#7a4b4f] uppercase select-none">
+        WELCOME TO
+      </span>
+      <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#9e232d]/45 to-[#9e232d]/70 rounded-full"></span>
+    </div>
+
+    <!-- 3D Perspective Wrapper -->
+    <div class="perspective-stage w-full">
+      <!-- Primary 3D Glass Card -->
+      <section id="tilt-card" class="main-3d-card relative w-full rounded-[28px] sm:rounded-[34px] px-6 py-9 sm:px-12 sm:py-12 text-center">
+        <!-- Specular Mouse Highlight -->
+        <div class="card-sheen"></div>
+
+        <!-- Card Inner Content -->
+        <div class="relative z-10 flex flex-col items-center">
+
+          <!-- Centerpiece 3D Brand Emblem -->
+          <div class="emblem-wrapper mb-6">
+            <div class="coin-3d mx-auto" title="MARUTI MTK Official Emblem">
+              <div class="coin-inner-ring">
+                <span class="brand-font text-[30px] font-extrabold tracking-tight leading-none bg-gradient-to-b from-[#9e232d] to-[#5e0f16] bg-clip-text text-transparent">
+                  MM
+                </span>
+                <span class="text-[8px] font-bold tracking-[0.22em] text-[#9e232d]/80 uppercase mt-0.5">
+                  MARUTI
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Brand Title -->
+          <h1 class="title-3d text-4xl sm:text-[52px] font-extrabold tracking-tight leading-tight mb-3.5">
+            MARUTI MTK
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-[#5e4446] text-[15px] sm:text-[17px] leading-relaxed max-w-[440px] mx-auto mb-6 font-medium" style="transform: translateZ(22px);">
+            Your app is ready. Download the Android application using the button below.
+          </p>
+
+          <!-- Status Pill -->
+          <div class="status-pill-3d inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-7">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c83743] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#9e232d]"></span>
+            </span>
+            <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.12em] text-[#8b1e28] uppercase">
+              ANDROID APP AVAILABLE
+            </span>
+          </div>
+
+          <!-- Primary 3D CTA Button -->
+          <div class="w-full max-w-[540px] mx-auto mb-3.5">
+            <button
+              id="download-btn"
+              type="button"
+              onclick="handleDownloadClick()"
+              class="btn-3d-crimson w-full py-4 sm:py-[18px] px-6 rounded-2xl text-white font-bold text-lg sm:text-[19px] tracking-wide flex items-center justify-center gap-3 cursor-pointer select-none"
+            >
+              <!-- Crisp Download SVG Icon -->
+              <svg class="w-6 h-6 text-white/95 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span id="download-btn-text">Download APK</span>
+            </button>
+          </div>
+
+          <!-- Package Sub-caption -->
+          <p class="text-xs sm:text-[13px] text-[#7c6163] font-medium mb-8 sm:mb-9" style="transform: translateZ(16px);">
+            Android application package &bull; Direct download
+          </p>
+
+          <!-- Divider Line -->
+          <div class="w-full h-px bg-gradient-to-r from-transparent via-[#9e232d]/15 to-transparent mb-7"></div>
+
+          <!-- "How to install" Section -->
+          <div class="w-full">
+            <h2 class="text-base sm:text-[18px] font-extrabold text-[#2b1113] mb-4 tracking-tight" style="transform: translateZ(20px);">
+              How to install
+            </h2>
+
+            <!-- 3 Interactive 3D Step Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 w-full">
+              <!-- Step 1 -->
+              <div class="step-3d-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+                <div class="step-badge-3d w-9 h-9 rounded-full text-white font-bold text-sm flex items-center justify-center mb-3">
+                  1
+                </div>
+                <p class="text-[13px] sm:text-[13.5px] font-semibold text-[#3d2325] leading-snug">
+                  Tap Download APK
+                </p>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="step-3d-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+                <div class="step-badge-3d w-9 h-9 rounded-full text-white font-bold text-sm flex items-center justify-center mb-3">
+                  2
+                </div>
+                <p class="text-[13px] sm:text-[13.5px] font-semibold text-[#3d2325] leading-snug">
+                  Open the downloaded file
+                </p>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="step-3d-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center">
+                <div class="step-badge-3d w-9 h-9 rounded-full text-white font-bold text-sm flex items-center justify-center mb-3">
+                  3
+                </div>
+                <p class="text-[13px] sm:text-[13.5px] font-semibold text-[#3d2325] leading-snug">
+                  Follow install prompt
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer Copyright & Ads Managed By Credit -->
+    <footer class="mt-6 text-center space-y-1.5 relative z-10 px-2">
+      <p class="text-xs sm:text-[13px] text-[#7d6264] font-medium">
+        &copy; 2026 MARUTI MTK. All rights reserved.
+      </p>
+      <p class="text-[11px] sm:text-xs text-[#8a6d6f] font-medium tracking-wide">
+        Ads Managed By &ndash;
+        <a
+          href="https://wa.me/918818098458"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-[#9e232d] hover:text-[#6d121a] underline decoration-[#9e232d]/40 hover:decoration-[#9e232d] underline-offset-2 transition-colors inline-flex items-center gap-1"
+          title="Chat with Abhishek on WhatsApp"
+        >
+          Abhishek
+        </a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Custom Non-blocking Toast Notification (Replaces alert) -->
+  <div
+    id="download-toast"
+    role="status"
+    aria-live="polite"
+    class="toast-popup fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 w-[92%] max-w-md"
+  >
+    <div class="bg-[#2b1113]/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-[#d4af37]/30 flex items-center gap-3.5">
+      <div class="w-9 h-9 rounded-xl bg-[#9e232d] flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-white animate-bounce" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+      </div>
+      <div class="text-left">
+        <p class="text-sm font-bold text-white">MARUTI_MTK_v2.6.apk</p>
+        <p class="text-xs text-rose-200/85">Starting direct package download...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. Interactive 3D Card Tilt & Specular Light Tracking
+     */
+    (function initCardTilt() {
+      const card = document.getElementById('tilt-card');
+      if (!card) return;
+
+      const maxTilt = 6; // Subtle, luxury tilt angle in degrees
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Update CSS custom properties for radial sheen
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        // Calculate normalized rotation (-1 to 1)
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -maxTilt;
+        const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    })();
+
+    /**
+     * 2. Download CTA Feedback Handler
+     */
+    let toastTimeout = null;
+    function handleDownloadClick() {
+      const btnText = document.getElementById('download-btn-text');
+      const toast = document.getElementById('download-toast');
+
+      if (btnText) {
+        const originalText = 'Download APK';
+        btnText.textContent = 'Preparing APK...';
+        setTimeout(() => {
+          btnText.textContent = 'Downloading...';
+        }, 600);
+        setTimeout(() => {
+          btnText.textContent = originalText;
+        }, 3200);
+      }
+
+      if (toast) {
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 3600);
+      }
+    }
+
+    /**
+     * 3. Three.js Ambient 3D Geometric Scene
+     * Creates subtle floating metallic crimson & gold 3D rings, icosahedrons, and particles
+     */
+    function initThreeBackground() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 26;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lighting for metallic & glossy reflections
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffeedd, 1.1);
+      dirLight1.position.set(12, 18, 15);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0xc83743, 0.7);
+      dirLight2.position.set(-15, -10, 10);
+      scene.add(dirLight2);
+
+      // Materials
+      const crimsonMat = new THREE.MeshPhysicalMaterial({
+        color: 0x9e232d,
+        metalness: 0.35,
+        roughness: 0.25,
+        clearcoat: 0.8,
+        transparent: true,
+        opacity: 0.22
+      });
+
+      const goldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd4af37,
+        metalness: 0.65,
+        roughness: 0.22,
+        clearcoat: 0.9,
+        transparent: true,
+        opacity: 0.26
+      });
+
+      const floatingMeshes = [];
+
+      // Create floating 3D Torus Rings & Polyhedra around the periphery
+      const shapesConfig = [
+        { geo: new THREE.TorusGeometry(2.3, 0.28, 16, 48), mat: crimsonMat, pos: [-11, 6.5, -4], rotSpeed: [0.004, 0.006] },
+        { geo: new THREE.TorusGeometry(1.7, 0.2, 16, 48), mat: goldMat, pos: [11.5, -5.5, -3], rotSpeed: [-0.005, 0.004] },
+        { geo: new THREE.OctahedronGeometry(1.4, 0), mat: crimsonMat, pos: [10.5, 7, -5], rotSpeed: [0.006, -0.005] },
+        { geo: new THREE.IcosahedronGeometry(1.3, 0), mat: goldMat, pos: [-10.5, -6.5, -4], rotSpeed: [0.005, 0.005] },
+        { geo: new THREE.TorusGeometry(1.1, 0.14, 12, 36), mat: crimsonMat, pos: [-6, 9.5, -7], rotSpeed: [0.003, -0.004] },
+        { geo: new THREE.OctahedronGeometry(0.95, 0), mat: goldMat, pos: [7, -9, -6], rotSpeed: [-0.004, 0.006] }
+      ];
+
+      shapesConfig.forEach((cfg, idx) => {
+        const mesh = new THREE.Mesh(cfg.geo, cfg.mat);
+        mesh.position.set(...cfg.pos);
+        mesh.userData = {
+          baseY: cfg.pos[1],
+          phase: idx * 1.3,
+          rotSpeed: cfg.rotSpeed
+        };
+        scene.add(mesh);
+        floatingMeshes.push(mesh);
+      });
+
+      // Subtle floating dust particles
+      const particleCount = 45;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 34;
+        positions[i + 1] = (Math.random() - 0.5) * 24;
+        positions[i + 2] = (Math.random() - 0.5) * 14 - 4;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x9e232d,
+        size: 0.14,
+        transparent: true,
+        opacity: 0.28
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      // Gentle camera parallax on mouse move
+      let targetCamX = 0;
+      let targetCamY = 0;
+      window.addEventListener('mousemove', (e) => {
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+        targetCamX = nx * 1.1;
+        targetCamY = ny * 0.8;
+      });
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Animation loop
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        floatingMeshes.forEach((mesh) => {
+          mesh.rotation.x += mesh.userData.rotSpeed[0];
+          mesh.rotation.y += mesh.userData.rotSpeed[1];
+          mesh.position.y = mesh.userData.baseY + Math.sin(elapsed * 1.1 + mesh.userData.phase) * 0.45;
+        });
+
+        particles.rotation.y = elapsed * 0.03;
+
+        camera.position.x += (targetCamX - camera.position.x) * 0.04;
+        camera.position.y += (targetCamY - camera.position.y) * 0.04;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    window.onload = function () {
+      initThreeBackground();
+    };
+  </script>
+</body>
+</html>
